@@ -9,48 +9,47 @@ class ChordIdentifier:
                       "F#", "G", "G#", "A", "A#", "B"]
     #                  6     7    8     9    10    11   
         self.tuning = ["E", "A", "D", "G", "B", "E"]
-        
-        # self.chord_dict = {(0,4,7):"maj",        
-        #                   (0, 4, 7, 9):"maj6",                              
-        #                   (0, 4, 7, 11):"maj7", 
-        #                   (0, 2, 4, 7, 9): "maj6/9",
-        #                   (0, 2, 4, 7, 11):"maj9",
-        #                   (0, 2, 7, 11):"maj7sus2",
-        #                   (0, 5, 7, 11):"maj7sus4",
+                
+        # self.chord_dict = {}
+        self.chord_dict = {(0,4,7):"maj",        
+                          (0, 4, 7, 9):"maj6",                              
+                          (0, 4, 7, 11):"maj7", 
+                          (0, 2, 4, 7, 9): "maj6/9",
+                          (0, 2, 4, 7, 11):"maj9",
+                          (0, 2, 7, 11):"maj7sus2",
+                          (0, 5, 7, 11):"maj7sus4",
                            
                            
-        #                   (0, 3, 6, 10):"m7b5",
+                          (0, 3, 6, 10):"m7b5",
                            
-        #                   (0,3,7):"min",
-        #                   (0, 2, 3, 7):"minAdd9",
-        #                   (0, 2, 3, 7, 9): "min6/9",
-        #                   (0, 3, 7, 9):"min6",
-        #                   (0, 3, 7, 10):"min7",
-        #                   (0, 3, 5, 7):"minAdd11",
-        #                   (0, 3, 7, 11):"minMaj7",
+                          (0,3,7):"min",
+                          (0, 2, 3, 7):"minAdd9",
+                          (0, 2, 3, 7, 9): "min6/9",
+                          (0, 3, 7, 9):"min6",
+                          (0, 3, 7, 10):"min7",
+                          (0, 3, 5, 7):"minAdd11",
+                          (0, 3, 7, 11):"minMaj7",
                            
-        #                   (0,3,6):"dim",
-        #                   (0, 3, 6, 9):"dim7",
-        #                   (0, 3, 6, 11):"dimMaj7",
+                          (0,3,6):"dim",
+                          (0, 3, 6, 9):"dim7",
+                          (0, 3, 6, 11):"dimMaj7",
                            
-        #                   (0, 4, 7, 10):"dom7",
+                          (0, 4, 7, 10):"dom7",
                            
-        #                   (0,4,8):"aug", 
-        #                   (0, 4, 8, 11):"augMaj7",
-        #                   (0, 4, 8, 10):"aug7",
+                          (0,4,8):"aug", 
+                          (0, 4, 8, 11):"augMaj7",
+                          (0, 4, 8, 10):"aug7",
                            
-        #                   (0,2,7):"sus2",
-        #                   (0,5,7):"sus4",
-        #                   (0,2,7,10):"7sus2",
-        #                   (0,5,7,10):"7sus4",
+                          (0,2,7):"sus2",
+                          (0,5,7):"sus4",
+                          (0,2,7,10):"7sus2",
+                          (0,5,7,10):"7sus4",
                            
-        #                   (0, 2, 4, 7):"add9",
-        #                   (0, 4, 5, 7):"add11",
+                          (0, 2, 4, 7):"add9",
+                          (0, 4, 5, 7):"add11",
                            
-        #                   (0, 2, 4, 7):"add9"
-        # }
-        
-        self.chord_dict = {}
+                          (0, 2, 4, 7):"add9"
+        }
         
     def add_chords_from_csv(self):
         with open("chord_intervals_100.csv", "r") as file:
@@ -73,7 +72,7 @@ class ChordIdentifier:
             
             cur_val = int(inp_str[i])
             if cur_val > prev:
-                result.append(inp_str[i])
+                result.append(cur_val)
                 prev = cur_val
                 i += 1
             elif i + 1 < len(inp_str):
@@ -81,13 +80,12 @@ class ChordIdentifier:
                 combined_str = inp_str[i] + inp_str[i + 1]
                 cur_val = int(combined_str)
                 if cur_val >= prev:
-                    result.append(combined_str)
+                    result.append(cur_val)
                     prev = cur_val
                     i += 2
                     
         return tuple(result)
-        
-        
+            
     def normalize_chord_quality(self, inp_list):
         result = ""
         numAlpha = 0
@@ -120,8 +118,7 @@ class ChordIdentifier:
     def save_chords(self):
         with open("chords.json", "w") as file:
             json.dump(data, file, indent=4)
-            
-            
+                  
     def print_chords(self):
         print(self.chord_dict)
         
@@ -152,7 +149,6 @@ class ChordIdentifier:
                 result.append(note)
                     
         return result
-        
     #Input: Array of notes
     def get_bass_note(self, chord):
         
@@ -166,7 +162,6 @@ class ChordIdentifier:
         root_val = self.notes.index(root)
         note_val = self.notes.index(note)
         return (note_val - root_val) % 12
-    
     #Input: Array of notes filtered by unique 
     def get_chord_intervals(self, root, chord):
         
@@ -182,7 +177,6 @@ class ChordIdentifier:
                 self.get_inversion(root_note, bass_note, matched_pattern),
                 bass_note, 
                 root_note in filt_chord)
-    
     #Input: string, string, tuple
     def get_inversion(self, root_note, bass_note, chord_intervals):
         
@@ -193,13 +187,11 @@ class ChordIdentifier:
                     return i
                     
             return -1
-            
     #Input: Array of strings
     def identify_chord_from_fret(self, chord_fret_nums):
         
         converted_chord = self.chord_num_to_note(chord_fret_nums)
         return self.identify_chord(converted_chord)
-        
         
     def is_incomplete(self, played, pattern):
         
@@ -341,15 +333,27 @@ class ChordIdentifier:
        
 
 c = ChordIdentifier()
-c.add_chords_from_csv()
-c.print_chords()
+
+print(f"{c.identify_chord(c.norm_inp_str("F#AD#xCx"))}")
+
+# c.add_chords_from_csv()
+# c.print_chords()
 
 # if __name__ == "__main__":
 #     import unittest
 #     from Testing import TestFunctionality
     
 #     suite = unittest.TestLoader().loadTestsFromTestCase(TestFunctionality)
-#     unittest.TextTestRunner(verbosity=2).run(suite)
+#     result = unittest.TextTestRunner(verbosity=2).run(suite)
+#     total = len(TestFunctionality.test_cases)
+#     failed = len(result.failures)
+#     errors = len(result.errors)
+#     passed = total - failed - errors
+#     print(f"Total: {total}")
+#     print(f"Passed: {passed}")
+#     print(f"Failed: {failed}")
+#     print(f"Errors: {errors}")
+#     print(f"Pass rate: {passed / total * 100:.2f}%")
 
 
         
