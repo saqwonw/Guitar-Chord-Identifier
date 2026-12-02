@@ -1,0 +1,11 @@
+intervals,quality_1,quality_2,quality_3,quality_4
+0 4 7,maj,,,
+0 3 7,min,,,
+0 4 7 11,maj,7,,
+0 3 7 10,min,7,,
+0 4 7 10,,7,,
+0 2 7 11,maj,7,sus,2
+0 5 7 11,maj,7,sus,4
+0 2 4 7 9 11,maj,7,add,6/9
+0 3 6 9,dim,7,,
+0 4 8 11,aug,maj,7,

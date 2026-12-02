@@ -1,0 +1,101 @@
+notes,expected_root,expected_intervals,quality_1,quality_2,quality_3,quality_4,accepted_same_root_qualities,frets
+x C x G x E,C,0 4 7,maj,,,,maj,x 3 x 0 x 0
+C# x x x G# E,C#,0 3 7,min,,,,min,9 x x x 9 0
+x x D G# x F,D,0 3 6,dim,,,,dim,x x 0 1 x 1
+x x D# G B x,D#,0 4 8,aug,,,,aug,x x 1 0 0 x
+E x x x B F#,E,0 2 7,sus,2,,,sus 2,0 x x x 0 2
+F A# x x C x,F,0 5 7,sus,4,,,sus 4,1 1 x x 1 x
+F# x x x C# x,F#,0 7,5,,,,5,2 x x x 2 x
+G A D x B x,G,0 2 4 7,maj,add,9,,maj add 9,3 0 0 x 0 x
+G# C# x C D# x,G#,0 4 5 7,maj,add,11,,maj add 11,4 4 x 5 4 x
+x A x A# C# E,A,0 1 4 7,maj,add,b9,,maj add b9,x 0 x 3 2 0
+A# x D x F E,A#,0 4 6 7,maj,add,#11,,maj add #11,6 x 0 x 6 0
+x B D# G x F#,B,0 4 7 8,maj,add,b13,,maj add b13,x 2 1 0 x 2
+C x D D# G x,C,0 2 3 7,min,add,9,,min add 9,8 x 0 8 8 x
+C# F# x x G# E,C#,0 3 5 7,min,add,11,,min add 11,9 9 x x 9 0
+x D F x D# A,D,0 1 3 7,min,add,b9,,min add b9,x 5 3 x 4 5
+x D# A x F# A#,D#,0 3 6 7,min,add,#11,,min add #11,x 6 7 x 7 6
+E C x G B x,E,0 3 7 8,min,add,b13,,min add b13,0 3 x 0 0 x
+F B x G# C# x,F,0 3 6 8,dim,add,b13,,dim add b13,1 2 x 1 2 x
+F# A D# x C x,F#,0 3 6 9,dim,add,6,,dim add 6 | dim 7,2 0 1 x 1 x
+G A x B D# x,G,0 2 4 8,aug,add,9,,aug add 9,3 0 x 4 4 x
+G# C# x C x E,G#,0 4 5 8,aug,add,11,,aug add 11,4 4 x 5 x 0
+x A x C# F A#,A,0 1 4 8,aug,add,b9,,aug add b9,x 0 x 6 6 6
+A# x D x F# E,A#,0 4 6 8,aug,add,#11,,aug add #11,6 x 0 x 7 0
+B D# G# G x x,B,0 4 8 9,aug,add,6,,aug add 6,7 6 6 0 x x
+x C F G D x,C,0 2 5 7,sus,2,add,11,sus 2 add 11 | sus 4 add 9,x 3 3 0 3 x
+x C# D x D# G#,C#,0 1 2 7,sus,2,add,b9,sus 2 add b9,x 4 0 x 4 4
+x D G# x E A,D,0 2 6 7,sus,2,add,#11,sus 2 add #11,x 5 6 x 5 5
+x x D# A# B F,D#,0 2 7 8,sus,2,add,b13,sus 2 add b13,x x 1 3 0 1
+E B x x C# F#,E,0 2 7 9,sus,2,add,6,sus 2 add 6,0 2 x x 2 2
+F A# x G C x,F,0 2 5 7,sus,4,add,9,sus 2 add 11 | sus 4 add 9,1 1 x 0 1 x
+F# B x G C# x,F#,0 1 5 7,sus,4,add,b9,sus 4 add b9,2 2 x 0 2 x
+G C D x C# x,G,0 5 6 7,sus,4,add,#11,sus 4 add #11,3 3 0 x 2 x
+G# C# x x D# E,G#,0 5 7 8,sus,4,add,b13,sus 4 add b13,4 4 x x 4 0
+x A D x F# E,A,0 5 7 9,sus,4,add,6,sus 4 add 6,x 0 0 x 7 0
+x A# D G x F,A#,0 4 7 9,maj,6,,,maj 6,x 1 0 0 x 1
+x B D# G# C# F#,B,0 2 4 7 9,maj,6/9,,,maj 6/9,x 2 1 1 2 2
+C x A D# G x,C,0 3 7 9,min,6,,,min 6,8 x 7 8 8 x
+C# x A# D# G# E,C#,0 2 3 7 9,min,6/9,,,min 6/9,9 x 8 8 9 0
+x x D A C# F#,D,0 4 7 11,maj,7,,,maj 7,x x 0 2 2 2
+x D# x C# F# A#,D#,0 3 7 10,min,7,,,min 7,x 6 x 6 7 6
+E x D G# B x,E,0 4 7 10,,7,,,7,0 x 0 1 0 x
+F x D G# B x,F,0 3 6 9,dim,7,,,dim add 6 | dim 7,1 x 0 1 0 x
+F# A x x C E,F#,0 3 6 10,min,7,b5,,min 7 b5,2 0 x x 1 0
+G x D A# x F#,G,0 3 7 11,min,maj,7,,min maj 7,3 x 0 3 x 2
+G# C x G x E,G#,0 4 8 11,aug,maj,7,,aug maj 7 | maj 7 #5,4 3 x 0 x 0
+x A x G C# F,A,0 4 8 10,aug,7,,,aug 7 | 7 #5,x 0 x 0 2 1
+x A# x A C F,A#,0 2 7 11,maj,7,sus,2,maj 7 sus 2,x 1 x 2 1 1
+x B E A# x F#,B,0 5 7 11,maj,7,sus,4,maj 7 sus 4,x 2 2 3 x 2
+x C D A# x G,C,0 2 7 10,,7,sus,2,7 sus 2,x 3 0 3 x 3
+x C# F# x B G#,C#,0 5 7 10,,7,sus,4,7 sus 4,x 4 4 x 0 4
+x D F# C# D# A,D,0 1 4 7 11,maj,7,b9,,maj 7 b9,x 5 4 6 4 5
+x D# G D F# A#,D#,0 3 4 7 11,maj,7,#9,,maj 7 #9,x 6 5 7 7 6
+E A# D# G# B x,E,0 4 6 7 11,maj,7,#11,,maj 7 #11,0 1 1 1 0 x
+F C x A C# E,F,0 4 7 8 11,maj,7,b13,,maj 7 b13,1 3 x 2 2 0
+F# A# D# x C# F,F#,0 4 7 9 11,maj,7,add,6,maj 7 add 6,2 1 1 x 2 1
+G C D x B F#,G,0 4 5 7 11,maj,7,add,11,maj 7 add 11,3 3 0 x 0 2
+G# A F# B D# x,G#,0 1 3 7 10,min,7,b9,,min 7 b9,4 0 4 4 4 x
+x A D# G C E,A,0 3 6 7 10,min,7,#11,,min 7 #11,x 0 1 0 1 0
+x A# F G# C# F#,A#,0 3 7 8 10,min,7,b13,,min 7 b13,x 1 3 1 2 2
+x B F# A D G#,B,0 3 7 9 10,min,7,add,6,min 7 add 6,x 2 4 2 3 4
+C F A# D# G x,C,0 3 5 7 10,min,7,add,11,min 7 add 11,8 8 8 8 8 x
+x C# F B D G#,C#,0 1 4 7 10,,7,b9,,7 b9,x 4 3 4 3 4
+D F# C F A x,D,0 3 4 7 10,,7,#9,,7 #9,10 9 10 10 10 x
+x D# A C# G A#,D#,0 4 6 7 10,,7,#11,,7 #11,x 6 7 6 8 6
+E B D G# C x,E,0 4 7 8 10,,7,b13,,7 b13,0 2 0 1 1 x
+F C D# A D x,F,0 4 7 9 10,,7,add,6,7 add 6,1 3 1 2 3 x
+F# B x A# C# E,F#,0 4 5 7 10,,7,add,11,7 add 11,2 2 x 3 2 0
+G A D x B F#,G,0 2 4 7 11,maj,9,,,maj 9,3 0 0 x 0 2
+G# C# G C D# A#,G#,0 2 4 5 7 11,maj,11,,,maj 11,4 4 5 5 4 6
+A C# F# B D G#,A,0 2 4 5 9 11,maj,13,no,5,maj 13 no 5,5 4 4 4 3 4
+A# D A C F E,A#,0 2 4 6 7 11,maj,9,#11,,maj 9 #11,6 5 7 5 6 0
+B D# G C# F# A#,B,0 2 4 7 8 11,maj,9,b13,,maj 9 b13,7 6 5 6 7 6
+x C D x B E,C,0 2 4 11,maj,9,no,5,maj 9 no 5,x 3 0 x 0 0
+C# F A# D# G# C,C#,0 2 4 7 9 11,maj,13,no,11,maj 13 no 11 | maj 7 add 6/9,9 8 8 8 9 8
+D x C F A E,D,0 2 3 7 10,min,9,,,min 9,10 x 10 10 10 0
+C D# D G F A#,C,0 2 3 5 7 10,min,11,,,min 11,8 6 0 0 6 6
+E A D G C# F#,E,0 2 3 5 9 10,min,13,no,5,min 13 no 5,0 0 0 0 2 2
+F B D# G# C G,F,0 2 3 6 7 10,min,9,#11,,min 9 #11,1 2 1 1 1 3
+F# A D G# C# E,F#,0 2 3 7 8 10,min,9,b13,,min 9 b13,2 0 0 1 2 0
+G A F A# x x,G,0 2 3 10,min,9,no,5,min 9 no 5,3 0 3 3 x x
+G# B F A# D# F#,G#,0 2 3 7 9 10,min,13,no,11,min 13 no 11,4 2 3 3 4 2
+A C# x G B E,A,0 2 4 7 10,,9,,,9,5 4 x 0 0 0
+A# D# D C F G#,A#,0 2 4 5 7 10,,11,,,11,6 6 0 5 6 4
+B D# G# C# E A,B,0 2 4 5 9 10,,13,no,5,13 no 5,7 6 6 6 5 5
+C E D G F# A#,C,0 2 4 6 7 10,,9,#11,,9 #11,8 7 0 0 7 6
+C# F A D# G# B,C#,0 2 4 7 8 10,,9,b13,,9 b13,9 8 7 8 9 7
+x D F# C x E,D,0 2 4 10,,9,no,5,9 no 5,x 5 4 5 x 0
+C E A D G A#,C,0 2 4 7 9 10,,13,no,11,13 no 11,8 7 7 7 8 6
+E A# D# G# x x,E,0 4 6 11,maj,7,b5,,maj 7 b5,0 1 1 1 x x
+F A x x C# E,F,0 4 8 11,maj,7,#5,,aug maj 7 | maj 7 #5,1 0 x x 2 0
+F# A D x x E,F#,0 3 8 10,min,7,#5,,min 7 #5,2 0 0 x x 0
+G B F x C# x,G,0 4 6 10,,7,b5,,7 b5,3 2 3 x 2 x
+G# C F# x x E,G#,0 4 8 10,,7,#5,,aug 7 | 7 #5,4 3 4 x x 0
+A D# G C# E A#,A,0 1 4 6 7 10,,7,b9,#11,7 b9 #11,5 6 5 6 5 6
+A# D F# C# F G#,A#,0 3 4 7 8 10,,7,#9,b13,7 #9 b13,6 5 4 6 6 4
+B D# G C F# A,B,0 1 4 7 8 10,,7,b9,b13,7 b9 b13,7 6 5 5 7 5
+C F# A# D# G E,C,0 3 4 6 7 10,,7,#9,#11,7 #9 #11,8 9 8 8 8 0
+x C# F B D G,C#,0 1 4 6 10,,7,b5,b9,7 b5 b9,x 4 3 4 3 3
+x D F# C D# A#,D,0 1 4 8 10,,7,#5,b9,7 #5 b9,x 5 4 5 4 6
+C E A D G B,C,0 2 4 7 9 11,maj,7,add,6/9,maj 13 no 11 | maj 7 add 6/9,8 7 7 7 8 7
