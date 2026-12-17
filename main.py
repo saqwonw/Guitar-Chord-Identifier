@@ -1,6 +1,7 @@
 import json
 import csv
 
+
 class ChordIdentifier:
     
     def __init__(self):
@@ -10,46 +11,55 @@ class ChordIdentifier:
     #                  6     7    8     9    10    11   
         self.tuning = ["E", "A", "D", "G", "B", "E"]
                 
-        # self.chord_dict = {}
-        self.chord_dict = {(0,4,7):"maj",        
-                          (0, 4, 7, 9):"maj6",                              
-                          (0, 4, 7, 11):"maj7", 
-                          (0, 2, 4, 7, 9): "maj6/9",
-                          (0, 2, 4, 7, 11):"maj9",
-                          (0, 2, 7, 11):"maj7sus2",
-                          (0, 5, 7, 11):"maj7sus4",
+        self.chord_descriptors = ("maj", "min", "dim", "aug", "5",
+                                 "sus2", "sus4",
+                                 "7", "maj7", "dim7",
+                                  "6", "6/9", "9", "11", "13",
+                                 "b5", "#5", "b9", "#9", "#11", "b13",
+                                 "add2","add4", "add6", "addb9", "add9", "add#9", "add11" , "add#11", "addb13","add13", "addb9",
+                                 "no3", "no5", "no7", "no9", "no11", "no13")
+        self.chord_dict = {}
+        # self.chord_dict = {(0,4,7):["maj"],        
+        #                   (0, 4, 7, 9):["maj6"],                              
+        #                   (0, 4, 7, 11):["maj7"], 
+        #                   (0, 2, 4, 7, 9): ["maj6/9"],
+        #                   (0, 2, 4, 7, 11):["maj9"],
+        #                   (0, 2, 7, 11):["maj7Sus2"],
+        #                   (0, 5, 7, 11):["maj7Sus4"],
                            
                            
-                          (0, 3, 6, 10):"m7b5",
+        #                   (0, 3, 6, 10):["m7b5"],
                            
-                          (0,3,7):"min",
-                          (0, 2, 3, 7):"minAdd9",
-                          (0, 2, 3, 7, 9): "min6/9",
-                          (0, 3, 7, 9):"min6",
-                          (0, 3, 7, 10):"min7",
-                          (0, 3, 5, 7):"minAdd11",
-                          (0, 3, 7, 11):"minMaj7",
+        #                   (0,3,7):["min"],
+        #                   (0, 2, 3, 7):["minAdd9"],
+        #                   (0, 2, 3, 7, 9): ["min6/9"],
+        #                   (0, 3, 7, 9):["min6"],
+        #                   (0, 3, 7, 10):["min7"],
+        #                   (0, 3, 5, 7):["minAdd11"],
+        #                   (0, 3, 7, 11):["minMaj7"],
                            
-                          (0,3,6):"dim",
-                          (0, 3, 6, 9):"dim7",
-                          (0, 3, 6, 11):"dimMaj7",
+        #                   (0,3,6):["dim"],
+        #                   (0, 3, 6, 9):["dim7", "dimAdd6"],
+        #                   (0, 3, 6, 11):["dimMaj7"],
                            
-                          (0, 4, 7, 10):"dom7",
+        #                   (0, 4, 7, 10):["dom7"],
                            
-                          (0,4,8):"aug", 
-                          (0, 4, 8, 11):"augMaj7",
-                          (0, 4, 8, 10):"aug7",
+        #                   (0,4,8):["aug"], 
+        #                   (0, 4, 8, 11):["augMaj7"],
+        #                   (0, 4, 8, 10):["aug7"],
                            
-                          (0,2,7):"sus2",
-                          (0,5,7):"sus4",
-                          (0,2,7,10):"7sus2",
-                          (0,5,7,10):"7sus4",
+        #                   (0,2,7):["sus2"],
+        #                   (0,5,7):["sus4"],
+
+        #                   (0,2,7,10):["7sus2"],
+        #                   (0,2,7,10):["7sus2"],
+        #                   (0,5,7,10):["7sus4"],
                            
-                          (0, 2, 4, 7):"add9",
-                          (0, 4, 5, 7):"add11",
+        #                   (0, 2, 4, 7):["add9"],
+        #                   (0, 4, 5, 7):["add11"],
                            
-                          (0, 2, 4, 7):"add9"
-        }
+        #                   (0, 2, 4, 7):["add9"]
+        # }
         
     def add_chords_from_csv(self):
         with open("chord_intervals_100.csv", "r") as file:
@@ -57,13 +67,12 @@ class ChordIdentifier:
             next(reader)
             
             for row in reader:
-                intervals = row[0].replace(' ', '')
-                normalized_intervals = self.separate_intervals(intervals)
+                normalized_intervals = self.separate_intervals(row[0])
                 qualities = self.normalize_chord_quality(list(filter(None, row[1:])))
-                self.add_chord(normalized_intervals, qualities)
-                
+                self.add_chord(normalized_intervals, [qualities])
+     
     def separate_intervals(self, inp_str):
-        
+        inp_str = inp_str.replace(' ', '')
         result = []
         i = 0
         prev = -1
@@ -88,37 +97,52 @@ class ChordIdentifier:
             
     def normalize_chord_quality(self, inp_list):
         result = ""
-        numAlpha = 0
-        for descriptor in inp_list:
-            if descriptor.isalpha():
-                numAlpha += 1
-                
-                if numAlpha == 1:
-                    result += descriptor.lower()
-                else:
-                    result += descriptor.capitalize()
-            else:
-                result += descriptor
+        result += inp_list[0]
+        for quality in inp_list[1:]:
+
+            quality = quality.capitalize()
+            curAlphaCount = sum(1 for char in quality if char.isalpha())
+
+            if curAlphaCount > 3:
+                # check if there are 6 letters or more
+                quality = list(quality)
+
+                quality = "".join([quality[i].upper() if i % 3 == 0 else quality[i] for i, char in enumerate(quality)])
+
+            result += quality
                     
         return result
-        
+
     def load_chords(self):
 
         with open("chords.json", "r") as file:
             data = json.load(file)
             
-        for key, value in data.items():
-            self.chord_dict |= {tuple(map(int, key.split(","))):value}
+        for intervals, qualities in data.items():
+            self.chord_dict |= {tuple(map(int, intervals.split(","))):qualities}
             
         print(self.chord_dict)
         
     def add_chord(self, intervals, quality):
-        self.chord_dict |= {intervals:quality}
+        if intervals not in self.chord_dict:
+            self.chord_dict |= {intervals:quality}
+            return True
+        else:
+            return False
+
+    def remove_chord(self, intervals):
+        if self.chord_dict.pop(intervals, None) != None:
+            return True
+        else:
+            return False
         
     def save_chords(self):
         with open("chords.json", "w") as file:
-            json.dump(data, file, indent=4)
-                  
+            json.dump(self.chord_dict, file)
+
+    def save_a_chord(self, intervals, qualities):
+        pass
+       
     def print_chords(self):
         print(self.chord_dict)
         
@@ -201,9 +225,9 @@ class ChordIdentifier:
                 return True
                 
         return False
-        
+    #Uses chord.dict - Update Function to accept the new list value type    
     def identify_chord(self, chord):
-        self.add_chords_from_csv()
+        self.add_chords_from_csv() #Temporary, for testing purposes only. Should belong in the program set up function
         if chord is None:
             return []
             
@@ -211,8 +235,11 @@ class ChordIdentifier:
         bass_note = self.get_bass_note(chord)
         filt_chord = self.get_unique_notes(chord)
         for note in filt_chord:
+            
             cur_intervals = self.get_chord_intervals(note, filt_chord)
+
             if cur_intervals in self.chord_dict:
+
                 matches.append(
                     self.assign_chord_to_tuple(
                         note, self.chord_dict[cur_intervals], 
@@ -237,7 +264,7 @@ class ChordIdentifier:
                 
         return sorted(matches, key=lambda x: x[4], reverse=True)
 
-    def norm_inp_str(self, usr_inp):
+    def norm_inp_notes(self, usr_inp):
         
         inp = self.split_notes_and_sharps(usr_inp)
         result = []
@@ -289,33 +316,69 @@ class ChordIdentifier:
         active = True
         
         while active:
-            selection = input("1: Chord Identifier 2: Quit\n")
+            selection = input("1: Chord Identifier 2: Add New Chords 3: View Chord List 4: Quit\n")
             match selection:
                 case "1":
-                    selection = self.program_loop()
+                    selection = self.program_loop(selection)
                     print()
                 case "2":
+                    selection = self.program_loop(selection)
+                    print()
+                case "3":
+                    selection = self.program_loop(selection)
+                    print()
+                case "4":
                     print("Goodbye!")
-                    active = False
+                    active = False 
                 case _:
                     print("Unknown command")
+
+    def normalize_int_and_qualities(self, usr_inp):
+        inp_list = usr_inp.split(",")
+        print(f'Inp_List: {inp_list}')
+
+        intervals = self.separate_intervals(inp_list[0])
+
+        qualities = self.normalize_chord_quality(inp_list[1:])
+
+        return intervals, qualities
         
-    def program_loop(self):
+    def program_loop(self, selection):
         active = True
         
-        while active:
-            usr_inp = input("Please provide a guitar chord using notes. For muted strings use: \"x\"\nExample: gcacf#d\nEnter \"q\" to quit\n")
-            if self.quit_program(usr_inp):
-                active = False
-                break
-            
-            norm_inp = self.norm_inp_str(usr_inp)
-            if self.is_input_all_valid_notes(norm_inp):
-                self.print_chord_info(self.identify_chord(norm_inp))
-            else:
-                print("Invalid Chord!")
-            
-        return "2"
+        match selection:
+
+            case "1":
+                while active:
+                    usr_inp = input("Please provide a guitar chord using notes. For muted strings use: \"x\"\nExample: gcacf#d\nEnter \"q\" to quit\n ")
+                    if self.quit_program(usr_inp):
+                        active = False
+                        break
+                    
+                    norm_inp = self.norm_inp_notes(usr_inp)
+                    if self.is_input_all_valid_notes(norm_inp):
+                        self.print_chord_info(self.identify_chord(norm_inp))
+                    else:
+                        print("Invalid Chord!")
+                return "4"
+            case "2":
+                while active:
+                    usr_inp = input( "Please provide a semitone interval pattern and provide chord qualities.\nEx "
+                                    +"\"0 1 2 3\",maj7,sus2,6/9\nEnter \"q\" to quit\n"
+                                    )
+                    norm_inp = self.normalize_int_and_qualities(usr_inp)
+                    if self.add_chord(norm_inp[0], norm_inp[1]):
+                        print("Chord Successfully Added")
+
+                    # self.save_chords()
+                    if self.quit_program(usr_inp):
+                        active = False
+                        break
+            case "3":
+                print(f'Chord list: {self.chord_dict}')
+                return "4"
+            case _:
+                pass
         
     def quit_program(self, inp):
         
@@ -331,13 +394,66 @@ class ChordIdentifier:
             print(f'{items[i]}: {chord_tuple[i]}', end=" | ")
         print(f'')
        
+    def prepare_chord_to_save(self, interval, quality):
+        interval_str = " ".join([str(i) for i in intervals])
+        for quality in qualities:
+            interval_str += "," + quality
+        return interval_str
+
+
+    #Precondition - Every input string will contain a valid combination of qualities. 
+    #Loop Invariants 
+    # 1 the number of letters in results + cur_quality must equal the number of letters
+    #from qualities[:i] (up to i)
+
+    # 2 any quality in result must be in chord_descriptors
+
+    #Postcondition - every quality will be separated in the result list.
+    # Every quality must maintain the same letters and order from the input string
+
+
+    def separate_qualities(self, qualities):
+        qualities = qualities.lower()
+        result = []
+        cur_quality = ""
+        i = 0
+        while i < len(qualities):
+
+            ext_quality = ""
+            cur_quality += qualities[i]
+
+            if i < len(qualities) - 1:
+                ext_quality = cur_quality + qualities[i + 1]                
+
+            if cur_quality in self.chord_descriptors:
+
+                if ext_quality in self.chord_descriptors:
+                    result.append(ext_quality)
+                    i+=1
+                    
+                elif not any(des.startswith(ext_quality) for des in self.chord_descriptors):
+                    result.append(cur_quality)
+              
+                cur_quality = ""
+
+            i+=1
+        return result
+
 
 c = ChordIdentifier()
-
-print(f"{c.identify_chord(c.norm_inp_str("F#AD#xCx"))}")
-
-# c.add_chords_from_csv()
+# c.program_menu()
+# inp = c.normalize_int_and_qualities("0 4 7,maj7,augMaj7")
+# print(inp)
+# print(f'Prepare chord to save: {c.prepare_chord_to_save(inp)}')
+# c.add_chord(inp[0], inp[1])
 # c.print_chords()
+# # c.save_chords()
+# print(c.save_a_chord(inp[0], [inp[1]]))
+print(c.separate_qualities("maj7AugMaj7Sus2Sus413"))
+print(c.separate_qualities("7"))
+print(c.separate_qualities("maj76"))
+print(c.separate_qualities("maj7sus46/9"))
+print(c.separate_qualities("maj7sus4add9"))
 
 # if __name__ == "__main__":
 #     import unittest

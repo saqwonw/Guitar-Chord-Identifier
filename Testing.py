@@ -36,17 +36,4 @@ class TestFunctionality(unittest.TestCase):
                 test_chord = self.chord.norm_inp_str(case[0])
                 expected = self.chord.identify_chord(test_chord)[0][1]
 
-                self.assertEqual(actual, expected)
-
-    # def test_identifyChord(self):
-
-    #     first = self.test_cases[0]
-    #     print(f'First: {first}')
-    #     input_str = self.chord.norm_inp_str(first[0])
-    #     print(f'Chord String: {input_str} | Type: {type(first[0])}')
-    #     actual = first[3]
-    #     print(f'Actual: {actual}')
-
-    #     expected = self.chord.identify_chord(input_str)[0][1]
-
-    #     self.assertEqual(actual, expected)
+                self.assertIn(actual, expected)

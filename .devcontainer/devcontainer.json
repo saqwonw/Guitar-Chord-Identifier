@@ -1,0 +1,8 @@
+{
+    // "image": "python:3.11-bookworm",
+    // "features": {
+    // //     "gchr.io/devcontainers/features/desktop-lite:1": {}
+    // // },
+    // "forwardPorts": [6080, 5901],
+    // "postCreateCommand": "sudo apt-get update && sudo apt-get install libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxkbcommon-x11-0"
+}
